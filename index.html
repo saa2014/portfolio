@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f0">
   <meta name="description" content="A young designer’s portfolio: games, illustration, characters, interfaces, animation, and product design.">
-  <title>Alex — Young Designer Portfolio</title>
+  <title>Anastasiia — Portfolio</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Alex — go to homepage"><span class="brand-mark" aria-hidden="true">a</span><span class="brand-name">Alex<span class="brand-muted"> / design</span></span></a>
+      <a class="brand" href="#home" aria-label="Anastasiia — go to homepage"><span class="brand-mark" aria-hidden="true">a</span><span class="brand-name">Anastasiia<span class="brand-muted"> / experience</span></span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#about">About me</a><a href="#contacts">Contact</a>
       </nav>
@@ -25,13 +25,14 @@
 
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
+      <figure class="author-photo"><img src="images/author01.jpg" alt="Anastasiia, the young designer behind this portfolio" width="1132" height="1415" fetchpriority="high"><figcaption>Hi, I’m Anastasiia!</figcaption></figure>
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Portfolio</p>
         <h1 id="hero-title">Big ideas<br>start <em>with play.</em></h1>
-        <p class="hero-lead">Hi! I’m Alex. I create game worlds, characters, and useful objects. This portfolio is part of my application to a design-focused school program.</p>
+        <p class="hero-lead">Hi! I’m Anastasiia. I create game worlds, characters, and useful objects. This is my portfolio.</p>
         <div class="hero-actions"><a class="button button-primary" href="#portfolio">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="#about">Get to know me <span aria-hidden="true">↓</span></a></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
+      <div class="hero-art" aria-label="Alex, the portfolio author">
         <div class="art-grid"></div><div class="art-orbit art-orbit-one"></div><div class="art-orbit art-orbit-two"></div>
         <div class="art-card art-card-a"><span class="art-mini-title">01 / IDEA</span><span class="art-squiggle">〰</span><span class="art-mini-bottom">What if...?</span></div>
         <div class="art-card art-card-b"><span class="art-mini-title">02 / PROCESS</span><span class="art-shape">✳</span><span class="art-mini-bottom">Try, change, repeat</span></div>
@@ -115,9 +116,13 @@
     <section class="contact-section" id="contacts" aria-labelledby="contact-title"><div class="container contact-inner"><div><p class="eyebrow">03 / Get in touch</p><h2 id="contact-title">Have an idea? <em>Let’s talk.</em></h2><p>For questions about my portfolio or application, please contact my parents.</p></div><div class="contact-action"><a class="button button-dark" href="mailto:parent@example.com">Email my parents <span aria-hidden="true">↗</span></a><span>parent@example.com</span></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><span>© <time datetime="2026">2026</time> Alex. Made with curiosity.</span><a href="#home">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span>© <time id="copyright-year"></time> Anastasiia. Made with curiosity.</span><a href="#home">Back to top ↑</a></div></footer>
 
   <script>
+    const copyrightYear = document.querySelector('#copyright-year');
+    copyrightYear.dateTime = String(new Date().getFullYear());
+    copyrightYear.textContent = copyrightYear.dateTime;
+
     const siteHeader = document.querySelector('.site-header');
     const headerSpacer = document.querySelector('.header-spacer');
     const mobileHeaderQuery = window.matchMedia('(max-width: 699px)');

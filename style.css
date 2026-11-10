@@ -253,6 +253,38 @@ em{
   width:460px;
   height:460px
 }
+.author-photo{
+  position:relative;
+  width:min(100%,360px);
+  height:100%;
+  min-height:320px;
+  aspect-ratio:4 / 5;
+  margin:0;
+  overflow:hidden;
+  border:7px solid #fff;
+  border-radius:30px;
+  background:#fff;
+  box-shadow:0 16px 36px rgba(38,28,94,.14)
+}
+.author-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 36%
+}
+.author-photo figcaption{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  left:10px;
+  padding:8px 10px;
+  border-radius:12px;
+  background:rgba(255,255,255,.92);
+  color:var(--ink);
+  font-size:13px;
+  font-weight:800;
+  text-align:center
+}
 .art-card{
   position:absolute;
   display:flex;
@@ -649,7 +681,51 @@ em{
     white-space:nowrap
   }
   .hero-art{
-    display:none
+    min-height:260px;
+    margin-top:4px;
+    border-radius:28px
+  }
+  .author-photo{
+    width:min(72%,300px);
+    min-height:0;
+    height:auto;
+    aspect-ratio:4 / 5;
+    justify-self:start;
+    border-width:5px;
+    border-radius:22px
+  }
+  .art-card{
+    width:32%;
+    height:42%;
+    min-height:92px;
+    padding:9px;
+    border-radius:14px
+  }
+  .art-card-a{
+    left:2%;
+    top:14%
+  }
+  .art-card-b{
+    left:auto;
+    right:2%;
+    top:8%
+  }
+  .art-card-c{
+    right:2%;
+    top:auto;
+    bottom:8%
+  }
+  .art-mini-title{
+    font-size:7px
+  }
+  .art-mini-bottom{
+    font-size:8px
+  }
+  .art-squiggle,.art-shape,.art-face{
+    font-size:clamp(34px,11vw,54px)
+  }
+  .hero-spark{
+    font-size:25px
   }
 }
 @media(min-width:700px){
@@ -668,9 +744,13 @@ em{
     font-size:15px
   }
   .hero{
-    grid-template-columns:1.05fr .95fr;
+    grid-template-columns:minmax(190px,.8fr) minmax(0,1.2fr);
     gap:35px;
     padding-block:54px 62px
+  }
+  .hero-art{
+    grid-column:1 / -1;
+    min-height:260px
   }
   .hero-art{
     min-height:360px
@@ -721,7 +801,15 @@ em{
 }
 @media(min-width:1050px){
   .hero{
+    grid-template-columns:minmax(240px,.72fr) minmax(0,1.2fr) minmax(330px,1fr);
     gap:75px
+  }
+  .author-photo{
+    min-height:360px;
+    height:420px
+  }
+  .hero-art{
+    grid-column:auto
   }
   .hero-art{
     min-height:420px
