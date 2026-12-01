@@ -390,6 +390,10 @@ em{
   box-shadow:0 2px 5px rgba(0,0,0,.02);
   transition:transform .25s ease,box-shadow .25s ease
 }
+.project-card[aria-labelledby="game-title"],
+.project-card[aria-labelledby="ui-title"]{
+  display:none
+}
 .project-card:hover{
   transform:translateY(-5px);
   box-shadow:var(--shadow)
@@ -469,6 +473,27 @@ em{
   object-fit:cover;
   background:#eeeafc;
   -webkit-user-drag:none
+}
+.sculpture-gallery{
+  background:#fff
+}
+.sculpture-gallery img{
+  aspect-ratio:4/3;
+  object-fit:contain;
+  background:#fff
+}
+.project-card[aria-labelledby="guitar-title"] .project-gallery img{
+  aspect-ratio:4/3;
+  object-fit:contain;
+  background:#fff
+}
+.project-card[aria-labelledby="paper-band-title"] .project-gallery img{
+  object-fit:contain;
+  background:#fff
+}
+.paintings-gallery img{
+  object-fit:contain;
+  background:#fff
 }
 .project-gallery img.pair-process,
 .project-gallery img.pair-final{
@@ -778,6 +803,9 @@ em{
     grid-column:1;
     grid-row:2;
     min-width:0
+  }
+  .project-card[aria-labelledby="paper-band-title"] .project-gallery{
+    align-self:start
   }
   .card-copy{
     grid-column:2;
